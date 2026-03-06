@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasa Api Example</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <header>
+        <div class="container">
+            <h1 class="logo">Nasa Api Example</h1>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="tabsswtich('apod')">Picture of the Day</button>
+            <button class="tab-btn" onclick="tabsswtich('mars')">Mars Rovers</button>
+            <button class="tab-btn" onclick="tabsswtich('neo')">Near Earth Objects</button>
+        </nav>
+
+        <!-- APOD Tab -->
+        <div id="apod" class="tab-content active">
+            <div class="controls">
+                <button class="btn btn-primary" onclick="loadAPOD()">Today's Discovery</button>
+                <button class="btn btn-secondary" onclick="randomAPOD()">Random Adventure</button>
+                <input type="date" class="input-field" id="apodDate" onchange="randomAPOD()">
+            </div>
+            <div id="apodContent"></div>
+        </div>
+
+        <!-- Mars Tab -->
+        <div id="mars" class="tab-content">
+            <div class="controls">
+                <select class="input-field" id="roverSelect">
+                    <option value="curiosity">Curiosity Rover</option>
+                    <option value="perseverance">Perseverance Rover</option>
+                    <option value="opportunity">Opportunity Rover</option>
+                    <option value="spirit">Spirit Rover</option>
+                </select>
+                <input type="number" class="input-field" id="solInput" placeholder="Sol (Mars day)" min="1">
+                <button class="btn btn-primary" onclick="marsphoto()">Explore Mars</button>
+                <button class="btn btn-secondary" onclick="randommars()">Random Sol</button>
+            </div>
+            <div id="marsContent"></div>
+        </div>
+
+        <!-- NEO Tab -->
+        <div id="neo" class="tab-content">
+            <div class="controls">
+                <button class="btn btn-primary" onclick="loadNEO()">Current Threats</button>
+                <button class="btn btn-secondary" onclick="NEOStats()">Statistics</button>
+            </div>
+            <div id="neoContent"></div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Exploring the cosmos...</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
